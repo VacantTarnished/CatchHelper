@@ -1,7 +1,7 @@
 {
   "name": "catchhelper",
   "description": "Recommends which of your Pokémon to send where in Poke'Catch",
-  "version": "0.8.0",
+  "version": "1.0.0-rc.1",
   "private": true,
   "type": "module",
   "scripts": {

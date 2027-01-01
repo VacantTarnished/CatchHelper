@@ -110,12 +110,14 @@ There is no official way to install it yet:
 - **TODO, Firefox:** a file signed by Mozilla (`.xpi`) that stays installed
 - **TODO, Chrome:** an unlisted page in the Chrome Web Store
 
-Until then, [build it](#build-it) and load it yourself:
+Until then, download the file for your browser from the [newest release](https://github.com/VacantTarnished/CatchHelper/releases) and load it yourself:
 
-- **Firefox:** open `about:debugging#/runtime/this-firefox`, choose "Load Temporary Add-on" and pick
-  `.output/firefox-mv2/manifest.json`. Firefox forgets it when it is closed.
-- **Chrome:** open `chrome://extensions`, switch on "Developer mode", choose "Load unpacked" and pick the folder
-  `.output/chrome-mv3`.
+- **Firefox:** open `about:debugging#/runtime/this-firefox`, choose "Load Temporary Add-on" and pick the zip file. Firefox forgets it
+  when it is closed.
+- **Chrome:** unpack the zip file into a folder that stays where it is. Open `chrome://extensions`, switch on "Developer mode", choose "Load
+  unpacked" and pick that folder.
+
+If you [build it](#build-it) yourself, pick `.output/firefox-mv2/manifest.json` in Firefox and the folder `.output/chrome-mv3` in Chrome instead.
 
 Then reload the game.
 
