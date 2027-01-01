@@ -1,0 +1,50 @@
+/*
+ * What is said about leveling on the game's card of a Pokémon. It is one more part of the section it stands in, so it has no frame, and its
+ * heading is like those of the card. The values behind the game's variables are the dark theme, for the case that the game renames one.
+ */
+
+.panel {
+  color: var(--text, #eef1f8);
+  font-family: var(--font, system-ui, sans-serif);
+  font-size: var(--fs-caption, 16px);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.heading {
+  margin: var(--s3, 12px) 0 var(--s1, 4px);
+  font-size: inherit;
+  font-weight: 700;
+}
+
+/* The labels on the left are as wide as the longest one. */
+.rows {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: var(--s3, 12px);
+  margin: 0;
+}
+
+.label {
+  grid-column: 1;
+  color: var(--muted, #9aa3bb);
+}
+
+.value {
+  grid-column: 2;
+  margin: 0;
+}
+
+/* A line breaks before a candy and not inside of it, unless it is wider than the whole line. */
+.candy {
+  display: inline-block;
+}
+
+.sentence {
+  margin: var(--s3, 12px) 0 0;
+}
+
+.warning {
+  margin: 0;
+  color: var(--caution, #ffb347);
+}

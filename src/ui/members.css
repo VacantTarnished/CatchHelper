@@ -1,0 +1,91 @@
+/*
+ * A recommended team, wherever it stands: its heading, its members and how they compare with what the player has picked.
+ */
+
+/* Like the heading of the logbook. */
+.heading {
+  margin: 0;
+  font-family: var(--font-title, system-ui, sans-serif);
+  font-size: var(--fs-caption, 16px);
+  font-weight: 700;
+}
+
+/* How well the team does stands beside the heading, or below it when both are too long for one line. */
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: var(--s4, 16px);
+}
+
+.outcome {
+  margin: 0;
+  color: var(--muted, #9aa3bb);
+  white-space: nowrap;
+}
+
+/* While the team is worked out, the sentence lies over the places that wait for it, so that it takes no height of its own. */
+.search {
+  position: relative;
+}
+
+.searching {
+  position: absolute;
+  margin: 0;
+  color: var(--muted, #9aa3bb);
+}
+
+/* A long name breaks between words, and inside of one only when that is wider than its line. Chinese, Japanese and Korean would do that anywhere. */
+.name {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.ending {
+  white-space: nowrap;
+}
+
+/* A four-pointed star, for a shiny one. The game marks those with a golden star too, in a dark outline for its light theme. */
+.shiny {
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  margin-left: 0.3em;
+  filter: drop-shadow(0 0 1px #1b1b22) drop-shadow(0 0 1px #1b1b22);
+}
+
+.shiny::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: var(--gold-soft, #ffe066);
+  clip-path: polygon(50% 0, 63% 37%, 100% 50%, 63% 63%, 50% 100%, 37% 63%, 0 50%, 37% 37%);
+}
+
+/* Only the name gives way when there is little space. */
+.level,
+.rank {
+  white-space: nowrap;
+}
+
+.level {
+  color: var(--muted, #9aa3bb);
+}
+
+.rank {
+  color: var(--rank, #c4a8ff);
+}
+
+/* What the player has picked of it, what has given way to another Pokémon, and what is missing. */
+[data-pick="followed"] {
+  color: var(--green, #4cc96a);
+}
+
+[data-pick="replaced"] {
+  color: var(--caution, #ffb347);
+}
+
+[data-pick="missing"] {
+  color: var(--danger-text, #ff8a8a);
+}

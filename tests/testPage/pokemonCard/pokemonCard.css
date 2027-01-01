@@ -1,0 +1,166 @@
+/* The game's card of a Pokémon, with its sizes, and the list from which the test page opens it. */
+
+.own-pokemon {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mon-modal {
+  position: relative;
+  box-sizing: border-box;
+  width: min(460px, 100%);
+  max-height: calc(100vh - 32px);
+  border: 3px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--panel);
+}
+
+.mon-modal .modal-body {
+  overflow: auto;
+  max-height: calc(100vh - 38px);
+  padding: 0 var(--s4) var(--s4);
+}
+
+.mon-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s4);
+}
+
+.mon-card .dc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+}
+
+.mon-card h2 {
+  margin: 0;
+}
+
+.dc-top {
+  display: grid;
+  grid-template-columns: 148px minmax(0, 1fr);
+  gap: var(--s4);
+}
+
+.dc-hero {
+  height: 148px;
+  border-radius: 10px;
+  background: var(--panel-2);
+}
+
+.dc-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s1);
+  margin-top: var(--s2);
+}
+
+.dc-fact {
+  padding: 6px var(--s2);
+  border-radius: 10px;
+  background: var(--panel-2);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.dc-fact b {
+  display: flex;
+  color: var(--text);
+  font-size: 18px;
+}
+
+.mon-card .dc-sec + .dc-sec,
+.mon-card .dc-sec + .more-actions:not(:empty) {
+  padding-top: var(--s4);
+  border-top: 2px solid var(--line);
+}
+
+.mon-card .dc-sec h4 {
+  display: inline;
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mon-card .xpbar.big {
+  position: relative;
+  box-sizing: border-box;
+  height: 22px;
+  border: 2px solid var(--line);
+  border-radius: 6px;
+  background: var(--sunken);
+}
+
+.mon-card .xpbar.big > span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.dc-candies {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--s1);
+  margin-top: var(--s2);
+}
+
+.dc-candy {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding: 4px 0 6px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel-2);
+  color: var(--text-2);
+  font-size: 14px;
+}
+
+.dc-candy:disabled {
+  opacity: 0.4;
+}
+
+.dc-candy img {
+  width: 32px;
+  height: 32px;
+}
+
+.dc-candy i {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  font-style: normal;
+}
+
+.mon-card .more-actions:not(:empty) {
+  display: grid;
+  gap: var(--s2);
+}
+
+.mon-card .more-actions small {
+  text-align: center;
+}
+
+.dc-nav {
+  position: absolute;
+  top: 50%;
+}
+
+.dc-nav.prev {
+  right: calc(100% + 8px);
+}
+
+.dc-nav.next {
+  left: calc(100% + 8px);
+}

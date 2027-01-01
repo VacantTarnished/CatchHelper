@@ -1,0 +1,36 @@
+{
+  "name": "catchhelper",
+  "description": "Recommends which of your Pokémon to send where in Poke'Catch",
+  "version": "0.8.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/gameData/requireData.ts && wxt",
+    "dev:firefox": "node scripts/gameData/requireData.ts && wxt -b firefox",
+    "build": "node scripts/gameData/requireData.ts && wxt build",
+    "build:firefox": "node scripts/gameData/requireData.ts && wxt build -b firefox",
+    "typecheck": "node scripts/gameData/requireData.ts && tsc --noEmit",
+    "lint": "node scripts/gameData/requireData.ts && eslint --max-warnings 0 .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "node scripts/gameData/requireData.ts && vitest run",
+    "test:e2e": "node scripts/gameData/requireData.ts && wxt build && playwright test",
+    "testpage": "node scripts/gameData/requireData.ts && wxt build && node tests/testPage/start.ts",
+    "gamedata": "node scripts/gameData/main.ts",
+    "postinstall": "wxt prepare"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "acorn": "^8.19.2",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "web-ext": "^10.10.0",
+    "wxt": "^0.21.5"
+  },
+  "license": "GPL-3.0-or-later"
+}

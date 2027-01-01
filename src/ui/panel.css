@@ -1,0 +1,9 @@
+/*
+ * What every panel needs for its own element in the game's page. WXT resets that with `!important`, so only the same weight gets
+ * past it. The element is in rows and columns of the game that give way when space is short, which it must not do itself.
+ */
+:host {
+  display: block !important;
+  flex: none !important;
+  pointer-events: none !important;
+}

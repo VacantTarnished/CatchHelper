@@ -1,0 +1,193 @@
+/*
+ * The recommended team below the places of the game's popup, in every fight but the Underground. The frame, the space at its sides and the
+ * columns are those of the game's own places, so that each Pokémon stands right below one of them. The values behind the game's
+ * variables are the dark theme, for the case that the game renames one.
+ */
+
+.panel {
+  /* What is in it can ask for its width. */
+  container-type: inline-size;
+  box-sizing: border-box;
+  padding: var(--s2, 8px) var(--s3, 12px);
+  border: 2px solid var(--line, #333a52);
+  border-radius: var(--r-lg, 18px);
+  color: var(--text, #eef1f8);
+  font-family: var(--font, system-ui, sans-serif);
+  font-size: var(--fs-body, 20px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.sentence {
+  margin: 0;
+}
+
+/* As large as the heading, so that the row is no higher for it. */
+.outcome {
+  font-size: var(--fs-caption, 16px);
+}
+
+/* Nothing visible, but in the font of how well the team does. That comes after the team, and the line would grow by a pixel for another font. */
+.top .heading::before {
+  content: "\200b";
+  font-family: var(--font, system-ui, sans-serif);
+  font-weight: 500;
+}
+
+.members {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--s2, 8px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The name has a line of its own. Without one, the place is as high as with one. */
+.member {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  column-gap: var(--s2, 8px);
+  /* Two lines. */
+  min-height: 2.4em;
+}
+
+.name {
+  flex: 1 0 100%;
+  min-width: 0;
+}
+
+/* In smaller letters the longest forms of every language fit into one line below the name (measured with all of them at 1920x1080). */
+.form {
+  font-size: var(--fs-caption, 16px);
+}
+
+/* The parts below the team. The one with the switches comes together with the team, and only when there is something to switch, so the height changes once at most. */
+.switches,
+.improvements {
+  padding-top: var(--s2, 8px);
+  font-size: var(--fs-caption, 16px);
+}
+
+.switch-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* As high as its heading and two lines, whether there is something in it or not. So the list of Pokémon below never moves. */
+.improvements {
+  --lines: 3;
+
+  box-sizing: border-box;
+  min-height: calc(var(--s2, 8px) + var(--lines) * 1.2em);
+}
+
+/* Up to three side by side, each as wide as two places of the team. */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--s2, 8px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.improvement {
+  display: flex;
+  flex-direction: column;
+  counter-increment: step;
+}
+
+/* Their order counts, because each is chosen for a team in which those before are improved already. Side by side nothing else would say so. */
+.improvement:not(:only-child) .name::before {
+  content: counter(step) ".\00a0";
+}
+
+.improvement .name {
+  flex: none;
+}
+
+.change {
+  color: var(--muted, #9aa3bb);
+}
+
+/*
+ * Too narrow for three side by side with every name and every change in one line, so each has a line of its own, for both of them. The smaller
+ * letters of a form are what makes the longest names fit (measured with all of them in every language, and the longest in a wide font too).
+ */
+@container (width < 1030px) {
+  .improvements {
+    --lines: 4;
+  }
+
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .improvement {
+    flex-flow: row wrap;
+    align-items: baseline;
+    column-gap: var(--s2, 8px);
+  }
+
+  .improvement .name {
+    flex: 0 1 auto;
+  }
+
+  .improvement .form {
+    font-size: 0.75em;
+  }
+}
+
+/* Here what changes goes below the name, and a long heading needs a second line. */
+@container (width < 540px) {
+  .improvements {
+    --lines: 8;
+  }
+}
+
+/*
+ * And here the longest change needs two lines, for each of the three. That depends on the player's font, so the width is asked for in digits
+ * of it: the longest change is about as wide as 30 of them. The digits are those of the panel, which are larger than the letters of a change.
+ */
+@container (width < 24ch) {
+  .improvements {
+    --lines: 11;
+  }
+}
+
+/* The game makes its popup smaller up to a height of 820 pixels, and right above that it has the least room of all for ours. */
+@media (height <= 860px) {
+  .panel {
+    padding-block: var(--s1, 4px);
+    font-size: var(--fs-caption, 16px);
+    line-height: 1.1;
+  }
+
+  .members {
+    row-gap: var(--s1, 4px);
+  }
+
+  .member {
+    min-height: 2.2em;
+  }
+
+  .switches,
+  .improvements {
+    padding-top: var(--s1, 4px);
+  }
+
+  .improvements {
+    min-height: calc(var(--s1, 4px) + var(--lines) * 1.1em);
+  }
+
+  /* The digits of the panel are as large as the letters here. */
+  @container (width < 30ch) {
+    .improvements {
+      --lines: 11;
+    }
+  }
+}

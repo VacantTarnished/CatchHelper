@@ -1,0 +1,187 @@
+/*
+ * Our page in the game's popup with its settings. It lies over the page of the game and looks like that. The values behind the game's variables
+ * are the dark theme, for the case that the game renames one.
+ */
+
+/* The element in the game's page takes no place there, so that nothing of the game moves. Its content is placed over the page of the game. */
+:host {
+  display: contents !important;
+}
+
+.panel {
+  position: absolute;
+  z-index: 1;
+}
+
+.page {
+  overflow: auto;
+  box-sizing: border-box;
+  height: 100%;
+  padding: var(--s4, 16px);
+  outline: none;
+  background: var(--panel, #1c2030);
+  color: var(--text, #eef1f8);
+  font-family: var(--font, system-ui, sans-serif);
+  font-size: var(--fs-body, 20px);
+  line-height: 1.2;
+  pointer-events: auto;
+}
+
+.heading {
+  margin: 0 0 var(--s3, 12px);
+  font-family: var(--font-title, system-ui, sans-serif);
+  font-size: var(--fs-title, 28px);
+  font-weight: 400;
+}
+
+.card {
+  overflow: hidden;
+  border: 2px solid color-mix(in srgb, var(--blue-vivid, #2b8cff) 35%, var(--line, #333a52));
+  border-radius: var(--r-md, 14px);
+  background: var(--panel-2, #252a3d);
+}
+
+.row {
+  display: flex;
+  gap: var(--s3, 12px);
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 56px;
+  margin: 0;
+  padding: var(--s2, 8px) var(--s4, 16px);
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+.row + .row {
+  border-top: 1px solid var(--line, #333a52);
+}
+
+button.row {
+  cursor: pointer;
+}
+
+button.row:hover {
+  background: var(--panel-3, #2e3550);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--yellow, #ffcb05);
+  outline-offset: -2px;
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+}
+
+.text b,
+.text small {
+  display: block;
+}
+
+.text b {
+  font-weight: 600;
+}
+
+.text small {
+  color: var(--muted, #9aa3bb);
+  font-size: var(--fs-caption, 16px);
+}
+
+.switch {
+  position: relative;
+  flex: none;
+  width: 48px;
+  height: 28px;
+  border-radius: var(--r-pill, 999px);
+  background: var(--sunken, #10131f);
+  box-shadow: inset 0 0 0 1px var(--line, #333a52);
+}
+
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--text, #eef1f8);
+}
+
+[aria-checked="true"] .switch {
+  background: var(--blue-vivid, #2b8cff);
+}
+
+[aria-checked="true"] .switch::after {
+  background: #fff;
+  transform: translateX(20px);
+}
+
+.field {
+  position: relative;
+  flex: none;
+}
+
+.field input {
+  box-sizing: border-box;
+  width: 84px;
+  height: var(--control-h, 40px);
+  margin: 0;
+  padding: 0 36px 0 var(--s3, 12px);
+  border: 2px solid var(--line, #333a52);
+  border-radius: var(--r-sm, 10px);
+  outline: none;
+  background: var(--sunken, #10131f);
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.field input:focus {
+  border-color: var(--yellow, #ffcb05);
+}
+
+.field input[aria-invalid="true"] {
+  border-color: var(--danger-text, #ff8a8a);
+  color: var(--danger-text, #ff8a8a);
+}
+
+/* A click on it reaches the field below. */
+.sign {
+  position: absolute;
+  top: 0;
+  right: var(--s3, 12px);
+  line-height: var(--control-h, 40px);
+  pointer-events: none;
+}
+
+.problem {
+  margin: var(--s3, 12px) 0 0;
+  color: var(--danger-text, #ff8a8a);
+}
+
+/* The switch moves when it is switched, as the game's do. */
+@media (prefers-reduced-motion: no-preference) {
+  .switch,
+  .switch::after {
+    transition: 0.22s ease;
+  }
+}
+
+@media (width <= 640px) {
+  .row {
+    padding: var(--s2, 8px) var(--s3, 12px);
+  }
+}
+
+/* Only a stop for Tab behind the page of the game. */
+.end {
+  outline: none;
+}

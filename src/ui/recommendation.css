@@ -1,0 +1,85 @@
+/*
+ * The recommended team in the game's popup. The colors, sizes and the font are the game's own. Its variables reach into the
+ * shadow root and follow its light and dark theme. The values behind them are the dark theme, for the case that the game renames one.
+ */
+
+.panel {
+  box-sizing: border-box;
+  padding: 0 var(--s1, 4px);
+  color: var(--text, #eef1f8);
+  font-family: var(--font, system-ui, sans-serif);
+  font-size: var(--fs-body, 20px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+/* The game shows the logbook beside the team by the same condition. Its box already has a padding at the sides. */
+@media (width >= 1000px) {
+  .panel {
+    padding: 0 0 var(--s3, 12px);
+  }
+}
+
+.sentence {
+  margin: 0;
+}
+
+/* Nothing visible, but as high as the floors. They are missing while the team is worked out, and the heading would move when they come. */
+.top .heading::before {
+  content: "\200b";
+  font-size: var(--fs-body, 20px);
+}
+
+/* The columns are as wide as their longest entry, so level and rank stay next to the name however wide the box is. */
+.members {
+  display: grid;
+  grid-template-columns: minmax(0, auto) auto auto;
+  justify-content: start;
+  column-gap: var(--s4, 16px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.member {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  /* A place that is still free is as high as one with a Pokémon. */
+  min-height: 1.2em;
+}
+
+/*
+ * The game's popup has hardly any height to spare in a low window, and its START would slip out of view. So the three stand side by
+ * side there, in smaller letters, and one that doesn't fit goes to the next line as a whole. The game itself makes its popup
+ * smaller up to 820 pixels, and right above that it has the least room of all for ours.
+ */
+@media (height <= 860px) {
+  .panel {
+    padding-bottom: var(--s1, 4px);
+    font-size: var(--fs-caption, 16px);
+    line-height: 1.1;
+  }
+
+  .top .heading::before {
+    font-size: inherit;
+  }
+
+  .members {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .member {
+    display: flex;
+    column-gap: 6px;
+    min-height: 1.1em;
+  }
+}
+
+/* Uses the space that the game leaves above its logbook. */
+@media (height <= 860px) and (width >= 1000px) {
+  :host {
+    margin-top: calc(-1 * var(--s2, 8px)) !important;
+  }
+}

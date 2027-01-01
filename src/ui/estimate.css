@@ -1,0 +1,44 @@
+/*
+ * The estimate in a running slot, to the left of the game's button. The game's text about the fights gives way to it.
+ * The colors, the size and the font are the game's own, as in recommendation.css.
+ */
+
+.estimate {
+  margin: 0;
+  color: var(--text-2, #c3c9d8);
+  font-family: var(--font, system-ui, sans-serif);
+  font-size: var(--fs-caption, 16px);
+  font-weight: 500;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+/* In a narrow slot only the range fits, because the game's text about the fights needs the rest. The slot itself is the
+   container that the width is asked of: the game declares it as one. From here on that text keeps about as much space
+   as the game leaves it in its narrowest slot. */
+.start {
+  display: none;
+}
+
+@container (width >= 640px) {
+  .start {
+    display: inline;
+  }
+}
+
+/*
+ * In the narrowest slots the range would cut off how much XP the team has brought, so it isn't there. The game makes its button
+ * wider from 409 pixels on, which leaves less room again. The XP takes more in the languages that write out what it is,
+ * and Firefox draws the Korean one 3 pixels wider than Chrome.
+ */
+@container not ((386px <= width <= 408px) or (width >= 440px)) {
+  :host {
+    display: none !important;
+  }
+}
+
+@container not ((403px <= width <= 408px) or (width >= 464px)) {
+  :host(:is(:lang(es), :lang(zh), :lang(ko), :lang(ja))) {
+    display: none !important;
+  }
+}

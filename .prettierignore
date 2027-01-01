@@ -1,0 +1,11 @@
+# Written by hand and not in Prettier's way
+.claude
+*.md
+
+# Generated
+.output
+.wxt
+package-lock.json
+playwright-report
+src/game/generated
+test-results

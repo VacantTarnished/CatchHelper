@@ -1,0 +1,95 @@
+/*
+ * Our entry in the game's popup with its settings. It looks like the game's own ones. The values behind the game's variables are the dark
+ * theme, for the case that the game renames one.
+ */
+
+/* What covers the ring of the game's chosen entry is placed from here, and lies above the entries that come later. */
+:host {
+  position: relative !important;
+  z-index: 1 !important;
+  pointer-events: none !important;
+}
+
+.panel {
+  font-family: var(--font, system-ui, sans-serif);
+  font-size: var(--fs-sm, 18px);
+  line-height: 1.2;
+}
+
+/* Over the cover, which reaches a pixel into its neighbors. */
+.entry {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: var(--s2, 8px);
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 4px var(--s2, 8px);
+  border: 2px solid transparent;
+  border-radius: var(--r-sm, 10px);
+  background: none;
+  color: var(--text-2, #c3c9d8);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.entry:hover {
+  background: var(--panel-2, #252a3d);
+  color: var(--text, #eef1f8);
+}
+
+.entry.chosen {
+  border-color: var(--yellow, #ffcb05);
+  background: var(--panel-2, #252a3d);
+  color: var(--text, #eef1f8);
+}
+
+.entry:focus-visible {
+  outline: 2px solid var(--yellow, #ffcb05);
+  outline-offset: 2px;
+}
+
+.icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  border: 2px solid color-mix(in oklch, var(--green, #4cc96a) 60%, transparent);
+  border-radius: var(--r-xs, 6px);
+  background: color-mix(in oklch, var(--green, #4cc96a) 22%, var(--panel-2, #252a3d));
+}
+
+.icon img {
+  width: 22px;
+  height: 22px;
+}
+
+/* In the row above the page, only the chosen entry shows its name. */
+.narrow .entry {
+  width: auto;
+  padding: 4px 10px 4px 4px;
+}
+
+.narrow .entry:not(.chosen) .name {
+  display: none;
+}
+
+/* A frame in the color behind the entries. It is a pixel wider than the ring on both sides, where the browser smooths the round corners. */
+.ring-cover {
+  position: absolute;
+}
+
+.ring-cover::before {
+  position: absolute;
+  inset: -1px;
+  border: 4px solid var(--sunken, #10131f);
+  border-radius: calc(var(--r-sm, 10px) + 1px);
+  content: "";
+}

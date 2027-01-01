@@ -1,0 +1,40 @@
+// The game's ids of the Pokémon that the tests name.
+
+export const BULBASAUR: number = 1;
+export const VENUSAUR: number = 3;
+export const CHARMANDER: number = 4;
+export const CHARIZARD: number = 6;
+export const BLASTOISE: number = 9;
+export const BUTTERFREE: number = 12;
+export const PIKACHU: number = 25;
+export const RAICHU: number = 26;
+export const MAGIKARP: number = 129;
+export const DITTO: number = 132;
+export const SNORLAX: number = 143;
+export const DRATINI: number = 147;
+export const MEWTWO: number = 150;
+export const PICHU: number = 172;
+export const TYRANITAR: number = 248;
+export const METAGROSS: number = 376;
+export const RAYQUAZA: number = 384;
+export const DEOXYS: number = 386;
+export const GARCHOMP: number = 445;
+export const GLACEON: number = 471;
+export const ARCEUS: number = 493;
+export const RESHIRAM: number = 643;
+export const ZEKROM: number = 644;
+export const KYUREM: number = 646;
+export const YVELTAL: number = 717;
+export const HOOPA: number = 720;
+
+export const HEAT_ROTOM: number = 47901;
+export const FIRE_ARCEUS: number = 49301;
+export const WATER_ARCEUS: number = 49302;
+export const ICE_ARCEUS: number = 49305;
+export const BLACK_KYUREM: number = 64601;
+export const WHITE_KYUREM: number = 64602;
+export const VIVILLON: number = 66612;
+export const FLORGES: number = 67102;
+export const MEGA_VENUSAUR: number = 70031;
+export const MEGA_CHARIZARD_X: number = 70061;
+export const MEGA_BLASTOISE: number = 70091;

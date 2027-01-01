@@ -1,0 +1,23 @@
+# Generated or installed
+node_modules
+__pycache__
+.output
+.wxt
+src/game/generated
+*.xpi
+test-results
+playwright-report
+*.zip
+web-ext-artifacts
+
+# Never for others: keys, and the save of a real player
+.env*
+*.pem
+*.key
+*[Ss]ave*.json
+
+# Of one computer or one editor
+*.log
+.DS_Store
+.idea
+.vscode

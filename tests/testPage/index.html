@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>CatchHelper test page</title>
+    <link rel="stylesheet" href="/tests/testPage/style.css" />
+    <link rel="stylesheet" href="/tests/testPage/pokemonCard/pokemonCard.css" />
+    <script type="module" src="/tests/testPage/page.ts"></script>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <strong>Tester</strong>
+        <span class="count">Pokédex 123/721</span>
+        <span class="count">Money 4,500</span>
+        <button id="options-btn">Settings</button>
+      </header>
+      <nav id="side">
+        <div id="tabs">
+          <button data-screen="adventure">Progress</button>
+          <button data-screen="team">Team / PC</button>
+          <h4>Activities</h4>
+          <button data-screen="tower">Battle Tower</button>
+          <button data-screen="underground">Underground</button>
+        </div>
+      </nav>
+      <main>
+        <section class="screen" id="screen-adventure"><h2>Progress</h2></section>
+        <section class="screen" id="screen-team"><h2>Team / PC</h2></section>
+        <section class="screen" id="screen-tower"><h2>Battle Tower</h2></section>
+        <section class="screen" id="screen-underground"><div id="ug-root"></div></section>
+      </main>
+    </div>
+
+    <div class="modal-root" id="modal-root"></div>
+
+    <!-- Not part of the game: here the state of the test page is chosen. -->
+    <details id="test-bar">
+      <summary>Test page</summary>
+      <form>
+        <label
+          >Save
+          <select name="save"></select
+        ></label>
+        <label
+          >Slots
+          <select name="slots"></select
+        ></label>
+        <label
+          >Fight
+          <select name="fight"></select
+        ></label>
+        <label>Busy slots, such as 0,2 <input name="busy" size="6" /></label>
+        <label>Highest floor <input name="record" size="6" /></label>
+        <label>Expeditions left today <input name="left" size="6" /></label>
+        <label
+          >Saving
+          <select name="autosave"></select
+        ></label>
+        <label
+          >Colors
+          <select name="theme"></select
+        ></label>
+        <label
+          >Language
+          <select name="lang"></select
+        ></label>
+        <button type="button" data-other-fight>Team for another fight</button>
+      </form>
+    </details>
+  </body>
+</html>
